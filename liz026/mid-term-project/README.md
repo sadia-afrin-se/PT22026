@@ -118,7 +118,7 @@ and **reuses its pretrained model weights**. All application code was rewritten 
 ## 5. Project structure
 
 ```
-liz026/
+liz026/mid-term-project/
 ├── app.py                  # Gradio UI (layout, styling, callbacks) – run this
 ├── src/
 │   ├── config.py           # paths, constants, Keras backend selection
@@ -147,7 +147,7 @@ Developed and tested on Python 3.12.
 
 ```bash
 git clone https://github.com/xahiru/PT22026.git
-cd PT22026/liz026
+cd PT22026/liz026/mid-term-project
 python -m venv .venv
 # Windows: .venv\Scripts\activate     macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
@@ -155,7 +155,7 @@ pip install -r requirements.txt
 
 **PyCharm:** open the project, select the `.venv` interpreter
 (*Settings → Python Interpreter*), then open the **Terminal** tab and run
-`pip install -r requirements.txt` inside the `liz026` folder.
+`pip install -r requirements.txt` inside the `liz026/mid-term-project` folder.
 
 ### Model weights
 The first run downloads `pneumonia_detection_Vision_Model.keras` (13 MB) into `model/`
