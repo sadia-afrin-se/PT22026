@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Curriculum Vitae of Maya Lindqvist (fictional), Machine Learning Engineer">
+  <title>Maya Lindqvist — Curriculum Vitae</title>
+  <style>
+    :root {
+      --ink: #1f2933;
+      --muted: #5f6c7b;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --line: #d9e2ec;
+      --paper: #ffffff;
+      --bg: #f4f6f8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 40px 16px;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    .cv {
+      max-width: 960px;
+      margin: 0 auto;
+      background: var(--paper);
+      border-radius: 10px;
+      box-shadow: 0 4px 24px rgba(31, 41, 51, 0.08);
+      display: grid;
+      grid-template-columns: 290px 1fr;
+      overflow: hidden;
+    }
+
+    /* ---------- Header ---------- */
+    header {
+      grid-column: 1 / -1;
+      padding: 40px 48px 32px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 2.4rem;
+      letter-spacing: 0.5px;
+    }
+
+    header .title {
+      margin: 4px 0 16px;
+      color: var(--accent);
+      font-size: 1.15rem;
+      font-weight: 600;
+    }
+
+    header .summary {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    /* ---------- Sidebar ---------- */
+    aside {
+      background: var(--accent-soft);
+      padding: 32px 28px;
+    }
+
+    main {
+      padding: 32px 48px 40px;
+    }
+
+    h2 {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--accent);
+      margin: 0 0 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    aside section + section,
+    main section + section {
+      margin-top: 32px;
+    }
+
+    h3 {
+      margin: 0;
+      font-size: 1.05rem;
+    }
+
+    h4 {
+      margin: 18px 0 6px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+    }
+
+    ul { margin: 0; padding-left: 18px; }
+    li { margin-bottom: 4px; }
+
+    .plain { list-style: none; padding: 0; }
+
+    address {
+      font-style: normal;
+    }
+
+    address li {
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
+
+    address .label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      color: var(--muted);
+    }
+
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .tags {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tags li {
+      margin: 0;
+      padding: 2px 10px;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    /* ---------- Entries ---------- */
+    .entry + .entry { margin-top: 22px; }
+
+    .entry-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .meta {
+      color: var(--muted);
+      font-size: 0.9rem;
+      white-space: nowrap;
+    }
+
+    .org {
+      margin: 2px 0 6px;
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .entry p { margin: 4px 0; }
+
+    footer {
+      grid-column: 1 / -1;
+      padding: 14px 48px;
+      border-top: 1px solid var(--line);
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 760px) {
+      .cv { grid-template-columns: 1fr; }
+      header, main, footer { padding-left: 24px; padding-right: 24px; }
+    }
+
+    @media print {
+      body { background: none; padding: 0; }
+      .cv { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv">
+
+    <!-- ===== Name and profile ===== -->
+    <header>
+      <h1>Maya Lindqvist</h1>
+      <p class="title">Machine Learning Engineer · Computer Vision</p>
+      <p class="summary">
+        Machine learning engineer with four years of experience building and deploying
+        computer vision systems for healthcare and agriculture. I enjoy turning research
+        prototypes into reliable, explainable products, and I care about clean code,
+        reproducible experiments and clear communication with non-technical teams.
+      </p>
+    </header>
+
+    <!-- ===== Sidebar: contact, skills, languages ===== -->
+    <aside>
+      <section id="contact">
+        <h2>Contact</h2>
+        <address>
+          <ul class="plain">
+            <li><span class="label">Email</span>
+              <a href="mailto:maya.lindqvist@example.com">maya.lindqvist@example.com</a></li>
+            <li><span class="label">Phone</span> +00 123 456 7890</li>
+            <li><span class="label">Location</span> Northbridge City, Fictionland</li>
+            <li><span class="label">Portfolio</span>
+              <a href="https://example.com/maya">example.com/maya</a></li>
+            <li><span class="label">GitHub</span>
+              <a href="https://example.com/github/maya-lindqvist">github/maya-lindqvist</a></li>
+          </ul>
+        </address>
+      </section>
+
+      <section id="skills">
+        <h2>Technical Skills</h2>
+
+        <h4>Programming Languages</h4>
+        <ul class="tags">
+          <li>Python</li>
+          <li>JavaScript</li>
+          <li>SQL</li>
+          <li>C++</li>
+          <li>Bash</li>
+        </ul>
+
+        <h4>Frameworks &amp; Libraries</h4>
+        <ul class="tags">
+          <li>PyTorch</li>
+          <li>TensorFlow / Keras</li>
+          <li>scikit-learn</li>
+          <li>OpenCV</li>
+          <li>FastAPI</li>
+          <li>React</li>
+        </ul>
+
+        <h4>Tools &amp; Platforms</h4>
+        <ul class="tags">
+          <li>Git &amp; GitHub</li>
+          <li>Docker</li>
+          <li>Linux</li>
+          <li>MLflow</li>
+          <li>PostgreSQL</li>
+          <li>AWS</li>
+        </ul>
+
+        <h4>Other</h4>
+        <ul>
+          <li>Explainable AI (Grad-CAM, SHAP)</li>
+          <li>Data labeling &amp; dataset design</li>
+          <li>Agile / Scrum teamwork</li>
+          <li>Technical writing</li>
+        </ul>
+      </section>
+
+      <section id="languages">
+        <h2>Languages</h2>
+        <ul class="plain">
+          <li>English — fluent</li>
+          <li>Swedish — native</li>
+          <li>Mandarin Chinese — intermediate</li>
+        </ul>
+      </section>
+    </aside>
+
+    <!-- ===== Main column ===== -->
+    <main>
+      <section id="experience">
+        <h2>Work Experience</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Machine Learning Engineer</h3>
+            <span class="meta">2024 – Present</span>
+          </div>
+          <p class="org">Brightleaf Health Labs (fictional), Northbridge City</p>
+          <ul>
+            <li>Built an X-ray triage model that flags urgent scans for radiologist review,
+              cutting average review wait time by 35% in a pilot hospital.</li>
+            <li>Added Grad-CAM heat-maps to every prediction so clinicians can see what the
+              model looked at.</li>
+            <li>Set up a Docker + MLflow pipeline that retrains and evaluates models every week.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Junior Data Scientist</h3>
+            <span class="meta">2022 – 2024</span>
+          </div>
+          <p class="org">GreenRow Analytics (fictional), Riverside</p>
+          <ul>
+            <li>Trained image classifiers that detect crop diseases from smartphone photos
+              with 92% accuracy across 14 classes.</li>
+            <li>Wrote a FastAPI service used by 3,000 farmers through a mobile app.</li>
+            <li>Cleaned and labeled a 40,000-image dataset with a team of five annotators.</li>
+          </ul>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>Software Development Intern</h3>
+            <span class="meta">Summer 2021</span>
+          </div>
+          <p class="org">Pixelforge Studio (fictional), Lakeview</p>
+          <ul>
+            <li>Developed React components for an internal image-annotation tool.</li>
+            <li>Wrote unit tests that raised code coverage from 48% to 81%.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section id="projects">
+        <h2>Projects</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>LeafLens — Plant Disease Detector</h3>
+            <span class="meta">2023</span>
+          </div>
+          <p>An offline mobile app that recognises leaf diseases using a compressed
+            MobileNetV3 model (under 5 MB) and suggests treatment steps.
+            <em>Python, TensorFlow Lite, Kotlin</em></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>SignBridge — Real-Time Sign Language Translator</h3>
+            <span class="meta">2022</span>
+          </div>
+          <p>Webcam-based system that translates 50 hand signs into text in real time
+            using hand-landmark detection and an LSTM classifier.
+            <em>Python, OpenCV, PyTorch</em></p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>StudyBuddy — Course Planner Web App</h3>
+            <span class="meta">2020</span>
+          </div>
+          <p>A web app that helps students build a timetable without clashes and tracks
+            assignment deadlines.
+            <em>JavaScript, React, PostgreSQL</em></p>
+        </article>
+      </section>
+
+      <section id="education">
+        <h2>Education</h2>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>M.Sc. in Artificial Intelligence</h3>
+            <span class="meta">2020 – 2022</span>
+          </div>
+          <p class="org">Northbridge Institute of Technology (fictional)</p>
+          <p>Thesis: <em>Explainable Deep Learning for Medical Image Classification</em>.
+            GPA 3.8 / 4.0.</p>
+        </article>
+
+        <article class="entry">
+          <div class="entry-head">
+            <h3>B.Sc. in Computer Science</h3>
+            <span class="meta">2016 – 2020</span>
+          </div>
+          <p class="org">University of Silverlake (fictional)</p>
+          <p>Graduated with honours. Main courses: Data Structures, Databases,
+            Machine Learning, Computer Vision.</p>
+        </article>
+      </section>
+
+      <section id="awards">
+        <h2>Awards &amp; Certificates</h2>
+        <ul>
+          <li>Best Student Project, Silverlake Innovation Fair (2020)</li>
+          <li>Certified Cloud Practitioner — Fictional Cloud Academy (2023)</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      This CV describes a fictional person created for a course assignment. All names,
+      organisations and contact details are imaginary.
+    </footer>
+  </div>
+</body>
+</html>
