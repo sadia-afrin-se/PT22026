@@ -1,0 +1,62 @@
+# Homework 6 - Task Management System (frontend + backend + database)
+name: task-manager
+
+services:
+  db:
+    image: mysql:8.4
+    container_name: task-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql                              # persistent database files
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro # schema + sample tasks (first run only)
+    networks:
+      - backend-net
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -u root -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  backend:
+    build: ./backend
+    image: task-manager-backend
+    container_name: task-backend
+    restart: unless-stopped
+    environment:
+      DB_HOST: db            # Compose service name of the database
+      DB_PORT: 3306
+      DB_NAME: ${DB_NAME}
+      DB_USER: ${DB_USER}
+      DB_PASSWORD: ${DB_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - backend-net          # talks to the database
+      - frontend-net         # receives requests from the frontend
+
+  frontend:
+    build: ./frontend
+    image: task-manager-frontend
+    container_name: task-frontend
+    restart: unless-stopped
+    ports:
+      - "${FRONTEND_PORT}:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - frontend-net         # can reach the backend, but not the database
+
+volumes:
+  db_data:
+
+networks:
+  frontend-net:
+  backend-net:

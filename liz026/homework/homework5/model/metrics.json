@@ -1,0 +1,6 @@
+{
+  "samples": 3200,
+  "test_size": 640,
+  "test_accuracy": 0.85,
+  "model": "TF-IDF (words + characters) + LogisticRegression"
+}

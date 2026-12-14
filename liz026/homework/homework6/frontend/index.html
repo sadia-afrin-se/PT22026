@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Task Manager</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Task Manager</h1>
+      <p class="subtitle">Frontend (Nginx) → Backend (Flask REST API) → Database (MySQL)</p>
+    </div>
+    <div id="health" class="health unknown" title="Backend and database status">checking…</div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2 id="form-title">Add a task</h2>
+      <form id="task-form">
+        <input type="hidden" id="task-id">
+        <label>Title <input id="title" required maxlength="200" placeholder="e.g. Finish homework 6"></label>
+        <label>Description <textarea id="description" rows="3" placeholder="Optional details"></textarea></label>
+        <div class="row">
+          <label>Priority
+            <select id="priority">
+              <option value="low">Low</option>
+              <option value="medium" selected>Medium</option>
+              <option value="high">High</option>
+            </select>
+          </label>
+          <label>Status
+            <select id="status">
+              <option value="todo" selected>To do</option>
+              <option value="in_progress">In progress</option>
+              <option value="done">Done</option>
+            </select>
+          </label>
+          <label>Due date <input id="due_date" type="date"></label>
+        </div>
+        <div class="actions">
+          <button type="submit" id="submit-btn">Add task</button>
+          <button type="button" id="cancel-btn" class="secondary" hidden>Cancel</button>
+        </div>
+        <p id="form-error" class="error" role="alert"></p>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="list-header">
+        <h2>Tasks</h2>
+        <div class="filters" id="filters">
+          <button data-status="" class="chip active">All <span id="count-all">0</span></button>
+          <button data-status="todo" class="chip">To do <span id="count-todo">0</span></button>
+          <button data-status="in_progress" class="chip">In progress <span id="count-in_progress">0</span></button>
+          <button data-status="done" class="chip">Done <span id="count-done">0</span></button>
+        </div>
+      </div>
+      <ul id="task-list" class="task-list"></ul>
+      <p id="empty" class="empty" hidden>No tasks here yet.</p>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
